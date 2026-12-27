@@ -1,0 +1,234 @@
+/* =========================
+   IMPOSTAZIONI GENERALI
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+      radial-gradient(ellipse at center, #30203d 0%, transparent 65%),
+      linear-gradient(180deg, #100b16, #09060d);
+
+  color: #f5d9ec;
+  padding: 20px 12px;
+  font-family: "Quicksand", sans-serif;
+  justify-content: center;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;  
+}
+
+/*impedisce selezione del testo nella pagina*/
+body {
+  -webkit-user-select: none; /* Chrome, Safari */
+  -moz-user-select: none;    /* Firefox */
+  -ms-user-select: none;     /* Edge */
+  user-select: none;         /* Standard */
+}
+
+/*per la scrollbar di tuta la pagina html*/
+html::-webkit-scrollbar {
+  display: none;
+}
+
+.fleur-de-leah-regular {
+  font-family: "Fleur De Leah", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* =========================
+   CONTENITORE PRINCIPALE
+========================= */
+
+.container {
+  width: 100%;          /* Occupa il 90% su schermi piccoli */
+  max-width: 600px;
+  margin: 0 auto;      /* Centra la griglia nella pagina */
+  padding: 20px 15px 35px;
+
+  background: rgba(15, 9, 20, 0.88);
+
+  border: 2px solid #a85b98;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow:
+      0 0 15px rgba(190, 90, 170, 0.25),
+      inset 0 0 25px rgba(130, 50, 120, 0.12);
+}
+
+/* =========================
+   CONTEINER 1 - TITOLO
+========================= */
+
+#container1 {
+  text-align: center;
+  padding: 5px;
+  border-bottom: 1px solid #9c568e;
+  margin-bottom: 30px;
+}
+
+#container1 h1 {
+  color: #f4b4df;
+  letter-spacing: 2px;
+
+  text-shadow:
+      0 0 8px #c56bb7,
+      0 0 18px rgba(210, 100, 190, 0.5);
+
+  margin-bottom: 15px;
+  font-size: 45px;
+  font-family: "Fleur De Leah", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+#container1 p {
+  color: #d7b7d1;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* =========================
+   SEZIONE LA STORIA
+========================= */
+
+
+
+#container2 {
+    background-image: url("./immagini/pergamena_pint.jpg");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+  border-radius: 18px;
+
+    padding: 35px 30px;
+}
+
+#container2 h2 {
+  text-align: center;
+  font-size: 27px;
+  font-style: italic;
+  color: #442b28;
+  padding: 20px;
+  margin-bottom: 2px;
+}
+
+#container2 p {
+  font-size: 15px;
+  line-height: 1.8;
+  text-align: justify;
+  padding: 0px;
+  color: #38251e;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+button {
+  border: 2px solid #702963;
+  height: 40px;
+  width: 200px;
+  border-radius: 10px;
+  background-color: #CEABDE;
+  box-shadow: 0 0 10px black;
+  padding: 10px;
+  margin-bottom: 10px;
+  font-family: "Quicksand", sans-serif;
+}
+
+button:hover {
+  border: 2px solid #702963;
+  color: white;
+  border-radius: 10px;
+  background-color: #702963;
+  box-shadow: 0 0 10px white;
+}
+
+#but {
+  width: 100%;
+}
+
+#close {
+  border: 2px solid #702963;
+  width: 100px;
+  border-radius: 10px;
+  background-color: #CEABDE;
+  box-shadow: 0 0 10px black;
+  padding: 5px;
+  margin-bottom: 10px;
+}
+
+p {
+  font-family: "Quicksand", sans-serif;
+  text-align: center;
+  font-weight: 400;
+  margin: 10px;
+}
+
+#form p {
+  border-bottom: 1px solid; /*prima era 1.5px*/
+  margin: 0 10px 15px 10px;
+  padding: 0px 0px 8px 0px;
+}
+
+.formSanremo {
+  justify-self: center;
+  width: 500px;
+  
+}
+
+input {
+  margin: 10px;
+  width: 245px;
+  height: 22px;
+  border-radius: 5px;
+}
+
+img {
+  width: 100px;
+ 
+}
+
+#foot {
+  background-color: ;
+  display: flex;
+  flex-direction: row; /* Gli elementi interni vanno in riga */
+  gap: 10px;           /* Spazio tra gli elementi */
+  justify-content: space-between;
+}
+
+#msg {
+  background-color: ;
+}
+
+/*------------------------------------------PAGINA GRAZIE--------------------------------------------------*/
+
+h2 {
+  text-align: center;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 400;
+  font-size: 35px;
+  margin: 10px 0 10px 0;
+}

@@ -1,27 +1,40 @@
-
 /* =========================
    IMPOSTAZIONI GENERALI
 ========================= */
 
-* {
+/** {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
+}*/
 
 body {
-    min-height: 100vh;
-    background:
-        radial-gradient(ellipse at 50% 0%, #302039 0%, transparent 55%),
-        linear-gradient(180deg, #100a15, #09060d 75%);
+  background-color: #09060d;
+  color: #f5d9ec;
+  padding: 10px;
+  font-family: "Quicksand", sans-serif;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;  
+}
 
-    color: #f5d9ec;
-    padding: 15px;
-    font-family: "Quicksand", sans-serif;
+/*impedisce selezione del testo nella pagina*/
+body {
+  -webkit-user-select: none; /* Chrome, Safari */
+  -moz-user-select: none;    /* Firefox */
+  -ms-user-select: none;     /* Edge */
+  user-select: none;         /* Standard */
+}
+
+/*per la scrollbar di tuta la pagina html*/
+html::-webkit-scrollbar {
+  display: none;
+}
+
+.fleur-de-leah-regular {
+  font-family: "Fleur De Leah", cursive;
+  font-weight: 400;
+  font-style: normal;
 }
 
 /* =========================
@@ -29,19 +42,18 @@ body {
 ========================= */
 
 .container {
-    width: 100%;
-    max-width: 750px;
-    margin: 0 auto;
-    position: relative;
-    isolation: isolate;
+  width: 100%;          /* Occupa il 90% su schermi piccoli */
+  margin: 0;      /* Centra la griglia nella pagina */
+  text-align: center;
+  position: relative;
 }
-
-/* Rose decorative sullo sfondo */
 
 .container::before {
     content: "";
     position: absolute;
     inset: 0;
+    top: 0;
+    left: 0;
 
     background-image:
         url("./immagini/rosa_singola.png"),
@@ -49,115 +61,73 @@ body {
 
     background-repeat: no-repeat, no-repeat;
 
-    background-position:
-        left top,
-        right bottom;
-
-    background-size:
-        clamp(120px, 28vw, 250px) auto,
-        clamp(120px, 28vw, 250px) auto;
-
-    opacity: 0.85;
-    pointer-events: none;
-    z-index: 0;
-}
-
-/* I contenuti rimangono sopra le rose */
-
-.container > * {
-    position: relative;
-    z-index: 1;
+    background-position: left top, right bottom;
+    background-size: 300px auto;
+    z-index: -1;
 }
 
 /* =========================
-   CONTAINER 1 - TITOLO
+   CONTEINER 1 - TITOLO
 ========================= */
 
 #container1 {
-    text-align: center;
-    padding: 30px 8px 35px;
-    margin-bottom: 20px;
+  text-align: center;
+  padding: 5px;
+  margin: 0 55px 15px 55px;
+
+  border-bottom: 50px solid transparent;
+  border-image-source: url("./immagini/bordo.png");
+  border-image-slice: 400;
+  border-image-width: 0 0 50px 0;
+  border-image-repeat: repeat;
 }
 
 #container1 h1 {
-    font-family: "Fleur De Leah", cursive;
-    font-weight: 400;
-    font-size: clamp(38px, 9vw, 58px);
-
-    color: #f4b4df;
-    letter-spacing: 1px;
-
-    text-shadow:
-        0 0 8px #c56bb7,
-        0 0 18px rgba(210, 100, 190, 0.5);
-
-    margin-bottom: 12px;
+  color: #f4b4df;
+  letter-spacing: 2px;
+  text-shadow:
+      0 0 8px #c56bb7,
+      0 0 18px rgba(210, 100, 190, 0.5);
+  margin-bottom: 10px;
+  font-size: 45px;
+  font-family: "Fleur De Leah", cursive;
+  font-weight: 300;
+  font-style: normal;
 }
 
 #container1 p {
-    color: #d7b7d1;
-    font-size: 14px;
-    font-style: italic;
-    line-height: 1.6;
+  color: #d7b7d1;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.5;
 }
 
-/* =========================
-   CONTAINER 2 - LA STORIA
-========================= */
+
+/* ================================
+   CONTEINER 2 - SEZIONE LA STORIA
+=================================== */
 
 #container2 {
-    margin: 0 5px 25px;
-    padding: 25px 20px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(68, 37, 76, 0.55),
-            rgba(24, 14, 30, 0.88)
-        );
-
-    border-radius: 18px;
-
-    box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.3),
-        inset 0 0 25px rgba(190, 100, 180, 0.05);
+  margin: 0 55px 15px 55px;
 }
 
 #container2 h2 {
+    position: relative;
     text-align: center;
-
+    font-size: 40px;
+    color: #d7b7d1;
+    margin-bottom: 2px;
     font-family: "Fleur De Leah", cursive;
-    font-weight: 400;
-    font-size: 43px;
-
-    color: #edb4dc;
-
-    text-shadow:
-        0 0 8px rgba(197, 107, 183, 0.4);
-
-    margin-bottom: 18px;
-}
-
-/* Piccolo elemento decorativo sotto il titolo */
-
-#container2 h2::after {
-    content: "✦  ❀  ✦";
-    display: block;
-
-    font-family: "Quicksand", sans-serif;
-    font-size: 14px;
-    letter-spacing: 5px;
-
-    color: #b879aa;
-    margin-top: 5px;
+    font-weight: 300;
+    font-style: normal;
 }
 
 #container2 p {
-    font-size: 15px;
-    line-height: 1.85;
+    font-size: 17px;
+    line-height: 1.8;
     text-align: justify;
-
-    color: #e4cddd;
+    padding: 0;
+    color: #d7b7d1;
 }
 
 /* =========================
@@ -165,54 +135,43 @@ body {
 ========================= */
 
 #container3 {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 15px 30px;
 
-    padding: 10px 20px 30px;
-    margin: 0 5px;
-}
-
-/* I link occupano tutta la larghezza */
-
-#container3 a {
-    display: block;
-    width: 100%;
-    text-decoration: none;
+  margin: 5px 55px 15px 55px;
 }
 
 #container3 button {
-    width: 100%;
-    min-height: 55px;
-    padding: 12px;
+  width: 100%;
+  height: 50px;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: linear-gradient(
+      135deg,
+      #54234f,
+      #32172f,
+      #54234f
+  );
 
-    background: linear-gradient(
-        135deg,
-        #54234f,
-        #32172f,
-        #54234f
-    );
+  color: #f8d7ed;
+  border: 2px solid #c477b4;
+  border-radius: 12px;
+  font-family: "Quicksand", sans-serif;
+  font-style: italic;
+  font-size: 17px;
+  font-weight: bold;
 
-    color: #f8d7ed;
+  box-shadow:
+      0 0 10px rgba(190, 90, 170, 0.25),
+      inset 0 0 10px rgba(220, 130, 200, 0.1);
 
-    border: 1px solid #c477b4;
-    border-radius: 14px;
-
-    font-family: "Quicksand", sans-serif;
-    font-style: italic;
-    font-size: 16px;
-    font-weight: 700;
-
-    box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.3),
-        0 0 10px rgba(190, 90, 170, 0.2),
-        inset 0 0 10px rgba(220, 130, 200, 0.1);
-
-    cursor: pointer;
-    transition: all 0.3s ease;
+  cursor: pointer;
+  transition: 0.3s ease;
 }
 
-/* Effetto al passaggio del mouse */
+/* Effetto quando si passa sopra il pulsante */
 
 #container3 button:hover {
     background: linear-gradient(
@@ -227,59 +186,71 @@ body {
     transform: translateY(-3px);
 }
 
-/* Effetto pressione */
+/* Effetto quando si preme */
 
 #container3 button:active {
     transform: scale(0.97);
 }
 
-/* Focus da tastiera */
 
-#container3 a:focus-visible button {
-    outline: 2px solid #f4b4df;
-    outline-offset: 4px;
+
+
+
+
+
+
+
+
+
+
+
+
+
+button {
+  border: 2px solid #702963;
+  height: 40px;
+  width: 200px;
+  border-radius: 10px;
+  background-color: #CEABDE;
+  box-shadow: 0 0 10px black;
+  padding: 10px;
+  margin-bottom: 10px;
+  font-family: "Quicksand", sans-serif;
 }
 
-/* =========================
-   TABLET E COMPUTER
-========================= */
+button:hover {
+  border: 2px solid #702963;
+  color: white;
+  border-radius: 10px;
+  background-color: #702963;
+  box-shadow: 0 0 10px white;
+}
 
-@media (min-width: 768px) {
 
-    body {
-        padding: 30px 25px;
-    }
 
-    #container1 {
-        padding: 40px 10px;
-        margin-bottom: 25px;
-    }
 
-    #container1 p {
-        font-size: 16px;
-    }
 
-    #container2 {
-        padding: 35px 40px;
-        margin-bottom: 30px;
-    }
 
-    #container2 p {
-        font-size: 17px;
-        line-height: 1.9;
-    }
 
-    #container3 {
-        flex-direction: row;
-        justify-content: center;
-        padding: 15px 40px 40px;
-    }
 
-    #container3 a {
-        flex: 1;
-    }
 
-    #container3 button {
-        min-height: 60px;
-    }
+
+
+
+
+
+
+
+
+
+
+
+/*------------------------------------------PAGINA GRAZIE--------------------------------------------------*/
+
+h2 {
+  text-align: center;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 400;
+  font-size: 35px;
+  margin: 10px 0 10px 0;
 }

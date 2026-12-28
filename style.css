@@ -24,6 +24,25 @@ body {
     font-family: "Quicksand", sans-serif;
 }
 
+/*impedisce selezione del testo nella pagina*/
+body {
+  -webkit-user-select: none; /* Chrome, Safari */
+  -moz-user-select: none;    /* Firefox */
+  -ms-user-select: none;     /* Edge */
+  user-select: none;         /* Standard */
+}
+
+/*per la scrollbar di tuta la pagina html*/
+html::-webkit-scrollbar {
+  display: none;
+}
+
+.fleur-de-leah-regular {
+  font-family: "Fleur De Leah", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
 /* =========================
    CONTENITORE PRINCIPALE
 ========================= */
@@ -32,40 +51,42 @@ body {
     width: 100%;
     max-width: 750px;
     margin: 0 auto;
-    position: relative;
-    isolation: isolate;
 }
 
 /* =========================
-   CONTAINER 1 - TITOLO
+   CONTEINER 1 - TITOLO
 ========================= */
 
 #container1 {
-    text-align: center;
-    padding: 30px 8px 35px;
-    margin-bottom: 20px;
+  text-align: center;
+  padding: 5px;
+  margin: 0 5px 15px 5px;
+
+  border-bottom: 50px solid transparent;
+  border-image-source: url("./immagini/bordo.png");
+  border-image-slice: 400;
+  border-image-width: 0 0 50px 0;
+  border-image-repeat: repeat;
 }
 
 #container1 h1 {
-    font-family: "Fleur De Leah", cursive;
-    font-weight: 400;
-    font-size: clamp(38px, 9vw, 58px);
-
-    color: #f4b4df;
-    letter-spacing: 1px;
-
-    text-shadow:
-        0 0 8px #c56bb7,
-        0 0 18px rgba(210, 100, 190, 0.5);
-
-    margin-bottom: 12px;
+  color: #f4b4df;
+  letter-spacing: 2px;
+  text-shadow:
+      0 0 8px #c56bb7,
+      0 0 18px rgba(210, 100, 190, 0.5);
+  margin-bottom: 10px;
+  font-size: 45px;
+  font-family: "Fleur De Leah", cursive;
+  font-weight: 300;
+  font-style: normal;
 }
 
 #container1 p {
-    color: #d7b7d1;
-    font-size: 14px;
-    font-style: italic;
-    line-height: 1.6;
+  color: #d7b7d1;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.5;
 }
 
 /* =========================
@@ -75,23 +96,11 @@ body {
 #container2 {
     margin: 0 5px 25px;
     padding: 25px 20px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(68, 37, 76, 0.55),
-            rgba(24, 14, 30, 0.88)
-        );
-
-    border-radius: 18px;
-
-    box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.3),
-        inset 0 0 25px rgba(190, 100, 180, 0.05);
+    position: relative;
+    isolation: isolate;
 }
 
 /* Rose decorative sullo sfondo */
-
 #container2::before {
     content: "";
     position: absolute;
@@ -108,11 +117,10 @@ body {
         right bottom;
 
     background-size:
-        clamp(250px, 28vw, 250px) auto,
-        clamp(250px, 28vw, 250px) auto;
+        clamp(260px, 28vw, 260px) auto,
+        clamp(260px, 28vw, 260px) auto;
 
     opacity: 0.85;
-    pointer-events: none;
     z-index: 0;
 }
 
